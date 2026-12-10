@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10172c">
-  <title>Good Night, Bu Tasya Cantik 🌙</title>
+  <title>Pesan Manis untuk Bu Tasya ✨</title>
   <style>
     :root {
       color-scheme: dark;
@@ -55,6 +55,28 @@
       box-shadow: 0 22px 65px #03081650, inset 0 1px #ffffff08;
       backdrop-filter: blur(14px);
     }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .local-clock { color: #e2d7ff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .music-toggle[hidden], .experience[hidden], .open-invitation[hidden] { display: none; }
+    .open-invitation {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      margin-top: 16px;
+      padding: 22px 26px;
+      border: 1px solid #d5ccff36;
+      border-radius: 24px;
+      background: linear-gradient(110deg, #cbb8ff18, #a9d8ff0b);
+      box-shadow: 0 18px 55px #03081638;
+      text-align: left;
+    }
+    .open-invitation h2 { margin: 0; color: #e8ddff; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 500; }
+    .open-invitation p { margin: 7px 0 0; color: var(--muted); line-height: 1.65; }
+    .open-actions { display: grid; justify-items: center; gap: 7px; }
+    .audio-status { min-height: 18px; margin: 0; color: var(--muted); font-size: .78rem; text-align: center; }
+    .experience { animation: reveal-experience .65s ease both; }
+    @keyframes reveal-experience { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     .hero {
       position: relative;
       display: grid;
@@ -101,6 +123,7 @@
       line-height: .98;
     }
     h1 span { color: var(--pink); font-style: italic; }
+    h1 #hero-greeting { color: var(--ink); font-style: normal; }
     .intro { max-width: 510px; margin: 0 0 23px; color: var(--muted); line-height: 1.85; }
     .button, .soft-button, .level-button {
       display: inline-flex;
@@ -204,6 +227,8 @@
       .message-card { min-height: 0; }
       .night-note { grid-template-columns: auto 1fr; }
       .night-note .soft-button { grid-column: 1 / -1; width: 100%; }
+      .open-invitation { grid-template-columns: 1fr; padding: 20px; text-align: center; }
+      .open-actions, .open-actions .button { width: 100%; }
       .section-heading { align-items: start; flex-direction: column; gap: 6px; margin-top: 30px; }
       .section-heading p { text-align: left; }
       .game-layout { grid-template-columns: 1fr; }
@@ -234,17 +259,20 @@
 <body>
   <main class="page">
     <header class="topbar">
-      <span class="brand">✦ little night for you</span>
-      <span>dibuat dengan hangat, untuk malam yang tenang ♡</span>
+      <span class="brand">✦ little moments for you</span>
+      <div class="topbar-actions">
+        <span class="local-clock" id="local-clock" aria-live="off"></span>
+        <button class="soft-button music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Putar musik romantis" hidden>♫ Musik mati</button>
+      </div>
     </header>
 
     <section class="hero" aria-labelledby="main-title">
       <div>
-        <span class="eyebrow">🌙 sebuah pesan kecil sebelum tidur</span>
-        <h1 id="main-title">Hai, Good Night <span>Bu Tasya Cantik.</span></h1>
-        <p class="intro">Malam ini, semoga semua lelah perlahan luruh dan hati Bu Tasya terasa lebih ringan. Sudut kecil ini dibuat khusus untuk menemani waktu istirahatmu dengan pesan hangat dan permainan kecil di bawah cahaya bintang.</p>
+        <span class="eyebrow" id="hero-eyebrow">🌙 sebuah pesan kecil sebelum tidur</span>
+        <h1 id="main-title"><span id="hero-greeting">Hai, Good Night</span> <span>Bu Tasya Cantik.</span></h1>
+        <p class="intro" id="hero-intro">Malam ini, semoga semua lelah perlahan luruh dan hati Bu Tasya terasa lebih ringan. Sudut kecil ini dibuat khusus untuk menemani waktu istirahatmu dengan pesan hangat dan permainan kecil di bawah cahaya bintang.</p>
         <div class="hero-actions">
-          <button class="button" id="start-night" type="button">Temani malamku ✨</button>
+          <button class="button" id="start-night" type="button">Temani hariku ✨</button>
           <button class="soft-button" id="jump-to-game" type="button">Main tebak bintang 🎯</button>
         </div>
       </div>
@@ -252,30 +280,42 @@
         <span class="orbit one">✨</span>
         <span class="orbit two">💫</span>
         <span class="orbit three">🤍</span>
-        <div class="moon">🌙</div>
+        <div class="moon" id="hero-symbol">🌙</div>
       </div>
     </section>
 
+    <section class="open-invitation" id="open-invitation" aria-labelledby="open-title">
+      <div>
+        <h2 id="open-title">Pesan manis untukmu sudah siap ✨</h2>
+        <p id="open-description">Tekan tombol Open untuk menjelajahi pesan, permainan, dan kejutan kecil. Musik romantis yang lembut juga akan mulai diputar.</p>
+      </div>
+      <div class="open-actions">
+        <button class="button" id="open-experience" type="button">Open — mulai jelajah 🌙</button>
+        <p class="audio-status" id="audio-status" aria-live="polite">Musik hanya diputar setelah kamu menekan Open.</p>
+      </div>
+    </section>
+
+    <div class="experience" id="experience" hidden>
     <section aria-labelledby="messages-title">
       <div class="section-heading">
         <h2 id="messages-title">Sebelum mata terpejam…</h2>
-        <p>Semoga beberapa kalimat kecil ini bisa menjadi selimut hangat untuk hatimu.</p>
+        <p id="messages-intro">Semoga beberapa kalimat kecil ini bisa menjadi selimut hangat untuk hatimu.</p>
       </div>
       <div class="message-grid">
         <article class="panel message-card">
           <span class="icon" aria-hidden="true">🌙</span>
-          <h3>Untuk malam ini</h3>
-          <p>Selamat malam, Bu Tasya cantik. Terima kasih sudah bertahan dan berusaha hari ini. Sekarang kamu boleh berhenti sebentar, tarik napas pelan, dan merasa bangga pada dirimu sendiri.</p>
+          <h3 id="message-card-title-1">Untuk malam ini</h3>
+          <p id="message-card-1">Selamat malam, Bu Tasya cantik. Terima kasih sudah bertahan dan berusaha hari ini. Sekarang kamu boleh berhenti sebentar, tarik napas pelan, dan merasa bangga pada dirimu sendiri.</p>
         </article>
         <article class="panel message-card">
           <span class="icon" aria-hidden="true">☁️</span>
-          <h3>Waktunya melepas lelah</h3>
-          <p>Tak semua hal harus selesai malam ini. Letakkan dulu yang terasa berat; biarkan bantal menampung lelahmu dan biarkan tidur memelukmu dengan tenang.</p>
+          <h3 id="message-card-title-2">Waktunya melepas lelah</h3>
+          <p id="message-card-2">Tak semua hal harus selesai malam ini. Letakkan dulu yang terasa berat; biarkan bantal menampung lelahmu dan biarkan tidur memelukmu dengan tenang.</p>
         </article>
         <article class="panel message-card">
           <span class="icon" aria-hidden="true">💌</span>
-          <h3>Pesan kecil untukmu</h3>
-          <p>Kamu berharga, kamu disayangi, dan kamu pantas mendapat istirahat yang nyaman. Semoga mimpimu lembut seperti pelukan dan esok terasa lebih ramah.</p>
+          <h3 id="message-card-title-3">Pesan kecil untukmu</h3>
+          <p id="message-card-3">Kamu berharga, kamu disayangi, dan kamu pantas mendapat istirahat yang nyaman. Semoga mimpimu lembut seperti pelukan dan esok terasa lebih ramah.</p>
         </article>
       </div>
       <article class="panel night-note">
@@ -293,7 +333,7 @@
         <div>
           <span class="eyebrow">🎮 permainan kecil di bawah langit malam</span>
           <h2 id="game-title" style="margin-top: 12px;">Tebak angka bintang rahasia</h2>
-          <p>Pilih tingkat tantangan, lalu cari angka bintang yang bersembunyi. Setiap tebakan memberi petunjuk arah dan sinyal hangat atau dingin. Makin sulit levelnya, makin banyak bintang bonus yang bisa kamu kumpulkan!</p>
+          <p id="game-intro">Pilih tingkat tantangan, lalu cari angka bintang yang bersembunyi. Setiap tebakan memberi petunjuk arah dan sinyal hangat atau dingin. Makin sulit levelnya, makin banyak bintang bonus yang bisa kamu kumpulkan!</p>
         </div>
         <span class="badge" id="difficulty-badge">Level: Sedang</span>
       </div>
@@ -336,12 +376,13 @@
     <section class="panel rest-ritual" aria-labelledby="rest-title">
       <div>
         <h2 id="rest-title">Sebelum beristirahat, tarik napas pelan…</h2>
-        <p>Tarik napas, tahan sebentar, lalu hembuskan perlahan. Kamu sudah melakukan yang terbaik hari ini. Semoga tidurmu nyenyak, Bu Tasya cantik 🤍</p>
+        <p id="rest-copy">Tarik napas, tahan sebentar, lalu hembuskan perlahan. Kamu sudah melakukan yang terbaik hari ini. Semoga tidurmu nyenyak, Bu Tasya cantik 🤍</p>
       </div>
-      <button class="button" id="rest-button" type="button">Aku siap istirahat 🌙</button>
+      <button class="button" id="rest-button" type="button">Aku siap beristirahat 🌙</button>
     </section>
 
-    <footer>Selamat malam dan selamat beristirahat, Bu Tasya Cantik. Semoga mimpi indah menemanimu ♡</footer>
+    <footer id="page-footer">Selamat malam dan selamat beristirahat, Bu Tasya Cantik. Semoga mimpi indah menemanimu ♡</footer>
+    </div>
   </main>
 
   <dialog class="reward-dialog" id="reward-dialog" aria-labelledby="reward-title">
@@ -363,12 +404,215 @@
       medium: { name: "Sedang", max: 1000, attempts: 8, points: 25 },
       hard: { name: "Tantangan malam", max: 5000, attempts: 7, points: 50 },
     };
-    const messages = [
-      "Pejamkan mata, cantik. Malam akan menjaga tenangmu, sementara semua hal baik menunggu untuk menyambutmu esok.",
-      "Semoga angin malam membawa pergi lelahmu dan menggantinya dengan mimpi yang lembut. Tidurlah dengan hati yang tenang, Bu Tasya 🤍",
-      "Kalau hari ini terasa panjang, ingat bahwa kamu sudah sampai di penghujungnya. Istirahatlah, ya. Kamu pantas mendapat malam yang damai 🌙",
-      "Selamat beristirahat, Bu Tasya cantik. Semoga bintang-bintang menjaga tidurmu dan pagi nanti menyapamu dengan senyum paling manis ✨",
-    ];
+    const timeGreetings = {
+      early: {
+        greeting: "Selamat beraktivitas",
+        eyebrow: "🌅 pesan hangat untuk memulai pagi",
+        intro: "Pagi masih muda, Bu Tasya cantik. Semoga tubuhmu terasa segar, pikiranmu jernih, dan setiap langkah hari ini membawa hal baik. Jangan lupa sarapan dan beri dirimu waktu untuk bersiap dengan tenang.",
+        openTitle: "Semangat pagimu sudah siap dibuka ☀️",
+        openDescription: "Buka pesan penyemangat, permainan kecil, dan kejutan manis untuk menemani awal aktivitasmu.",
+        sectionTitle: "Selamat memulai hari, cantik ☀️",
+        sectionIntro: "Semoga pagi ini terasa ringan dan penuh alasan untuk tersenyum.",
+        cards: [
+          ["Awali dengan senyum", "Selamat beraktivitas, Bu Tasya cantik! Semoga langkah pertamamu hari ini terasa ringan dan hatimu tetap hangat."],
+          ["Jangan lupa jaga diri", "Sempatkan minum air dan sarapan, ya. Kamu pantas memulai hari dengan tubuh yang terjaga dan hati yang tenang."],
+          ["Kamu pasti bisa", "Apa pun yang menantimu hari ini, jalani satu per satu. Aku percaya kamu bisa melewatinya dengan hebat 💛"],
+        ],
+        noteTitle: "Suntikan semangat kecil",
+        messages: [
+          "Selamat beraktivitas, Bu Tasya. Semoga pagimu cerah dan semua urusanmu dimudahkan ☀️",
+          "Tarik napas, rapikan harapanmu, lalu mulai pelan-pelan. Hari ini punya banyak kemungkinan indah ✨",
+          "Jangan lupa tersenyum untuk dirimu sendiri. Kamu sudah hebat bahkan sebelum hari ini dimulai 🤍",
+          "Semoga ada kabar baik, tawa kecil, dan hal-hal menyenangkan yang datang menghampirimu hari ini 🌷",
+        ],
+        gameIntro: "Cari angka bintang rahasia sambil mengumpulkan bonus. Jadikan permainan ini pemanasan kecil sebelum menjalani aktivitas hari ini!",
+        ready: "Selamat pagi, Bu Tasya! Angka bintang rahasia sudah menunggu. Tebak dan kumpulkan semangat pagimu ☀️",
+        newRound: "Ronde baru dimulai! Semoga keberuntungan pagi ini berpihak padamu ✨",
+        selected: "Level {level} dipilih. Tantangan pagi yang baru sudah siap ☀️",
+        lost: "Kesempatan ronde ini habis. Angka rahasianya {number}; tarik napas dan coba lagi, kamu pasti bisa 💛",
+        restTitle: "Siap menjalani hari dengan senyum?",
+        restCopy: "Awali hari dengan napas yang tenang dan hati yang percaya diri. Semoga aktivitasmu lancar dan selalu ada waktu untuk menjaga dirimu sendiri.",
+        restButton: "Aku siap beraktivitas ☀️",
+        restDone: "Semangat beraktivitas, Bu Tasya! Kamu pasti bisa 💛",
+        footer: "Selamat beraktivitas, Bu Tasya Cantik. Semoga harimu penuh hal baik ♡",
+        rewardTitle: "Pagi ini kamu bersinar! 🌟",
+        reward: "Hebat, Bu Tasya cantik! Kamu berhasil menemukan bintang rahasia. Semoga kemenangan kecil ini jadi pembuka hari yang menyenangkan. Jalani aktivitasmu dengan semangat—jangan lupa istirahat dan tersenyum untuk dirimu sendiri ☀️",
+      },
+      morning: {
+        greeting: "Selamat pagi",
+        eyebrow: "☀️ secercah semangat untuk pagimu",
+        intro: "Selamat pagi, Bu Tasya cantik. Semoga tidurmu cukup dan kamu bangun dengan hati yang lebih ringan. Hari baru ini membawa kesempatan baru untuk tersenyum, mencoba, dan menikmati hal-hal kecil.",
+        openTitle: "Kejutan manis untuk pagimu sudah siap ☀️",
+        openDescription: "Jelajahi ucapan penyemangat dan permainan kecil yang disiapkan khusus untuk menemani pagi cerahmu.",
+        sectionTitle: "Pagi baru, harapan baru 🌷",
+        sectionIntro: "Semoga hari ini lembut kepadamu dan dipenuhi kejutan yang menyenangkan.",
+        cards: [
+          ["Sapaan pagi untukmu", "Selamat pagi, Bu Tasya cantik. Semoga sinar matahari membawa hangat ke hatimu dan senyum manis menemani langkahmu."],
+          ["Mulai tanpa terburu-buru", "Tak perlu langsung melakukan semuanya. Mulai dari satu hal kecil, nikmati waktumu, dan percaya pada kemampuanmu."],
+          ["Semoga harimu indah", "Kamu layak mendapat hari yang baik. Semoga ada tawa, kabar menyenangkan, dan banyak hal yang membuatmu bersyukur 🤍"],
+        ],
+        noteTitle: "Ucapan manis untuk pagimu",
+        messages: [
+          "Semoga pagi ini membawa energi baru dan langkahmu terasa ringan, Bu Tasya ☀️",
+          "Secangkir minuman hangat dan senyummu—semoga dua hal sederhana itu membuat pagimu lebih manis ☕",
+          "Kamu tak perlu sempurna untuk menjalani hari yang hebat. Cukup jadi dirimu dan lakukan yang terbaik 🌷",
+          "Semoga semua rencanamu hari ini berjalan lancar. Jangan lupa, kamu selalu pantas beristirahat juga ✨",
+        ],
+        gameIntro: "Sempatkan bermain sebentar di sela pagi. Tebak angka bintang rahasia dan kumpulkan bonus untuk menambah ceria harimu!",
+        ready: "Selamat pagi, Bu Tasya! Bintang kecil ini bersembunyi. Coba temukan sambil menikmati pagimu ✨",
+        newRound: "Ronde baru siap dimainkan. Semoga pagimu makin ceria 🌷",
+        selected: "Level {level} dipilih. Tantangan baru untuk pagi yang cerah ☀️",
+        lost: "Kesempatan ronde ini habis. Angka rahasianya {number}; tak apa, masih banyak hal baik menanti hari ini 🤍",
+        restTitle: "Sudah siap menyambut hari?",
+        restCopy: "Awali dengan perlahan, minum air, lalu lakukan hal-hal baik untuk dirimu. Semoga hari ini penuh kemudahan dan senyum tulus.",
+        restButton: "Aku siap menyambut hari 🌷",
+        restDone: "Semoga harimu menyenangkan, Bu Tasya! Jangan lupa jaga diri 🤍",
+        footer: "Selamat pagi, Bu Tasya Cantik. Semoga hari ini seindah senyummu ♡",
+        rewardTitle: "Bintang paginya berhasil ditemukan! 🌟",
+        reward: "Kamu hebat, Bu Tasya cantik! Bintang rahasianya berhasil kamu temukan. Semoga kejutan kecil ini menjadi awal yang manis untuk hari yang cerah dan penuh hal baik ☀️",
+      },
+      midday: {
+        greeting: "Selamat siang",
+        eyebrow: "🌤️ jeda kecil untuk siangmu",
+        intro: "Hai, Bu Tasya cantik. Di tengah ramainya hari, semoga kamu masih sempat menarik napas dan memberi ruang untuk diri sendiri. Kamu sudah melakukan banyak hal—jangan lupa makan dan minum yang cukup.",
+        openTitle: "Jeda manis siang ini sudah menantimu 🌤️",
+        openDescription: "Luangkan sebentar untuk membaca pesan hangat, bermain, dan mengisi ulang semangat sebelum melanjutkan hari.",
+        sectionTitle: "Sedikit jeda untukmu 🌼",
+        sectionIntro: "Kamu tak harus terus berlari; berhenti sebentar juga bagian dari perjalanan.",
+        cards: [
+          ["Salam siang, cantik", "Semoga siangmu berjalan baik, Bu Tasya. Jangan lupa makan tepat waktu dan memberi tubuhmu energi yang dibutuhkan."],
+          ["Tarik napas sejenak", "Pejamkan mata sebentar, rilekskan bahu, lalu lepaskan penat. Kamu berhak mengambil jeda tanpa merasa bersalah."],
+          ["Kamu sudah berusaha", "Apa pun yang sudah kamu selesaikan hari ini, hargai usahamu. Sedikit demi sedikit tetap berarti 🤍"],
+        ],
+        noteTitle: "Pesan kecil di tengah hari",
+        messages: [
+          "Semoga siangmu teduh dan semua urusanmu dimudahkan, Bu Tasya 🌤️",
+          "Sudah makan dan minum? Rawat dirimu juga, ya—kamu sama pentingnya dengan semua kesibukanmu 🍵",
+          "Kalau mulai lelah, istirahat sebentar. Kamu tak harus menyelesaikan semuanya sekaligus 🤍",
+          "Semoga sisa harimu dipenuhi hal baik dan kejutan kecil yang bikin tersenyum 🌼",
+        ],
+        gameIntro: "Ambil jeda sebentar dan temukan angka bintang rahasia. Permainan ini menunggumu untuk mengisi kembali ceria siang hari!",
+        ready: "Siang, Bu Tasya! Temukan angka bintang rahasia sebagai teman jeda kecilmu 🌤️",
+        newRound: "Ronde baru dimulai. Semoga jeda siangmu terasa lebih ceria ✨",
+        selected: "Level {level} dipilih. Tantangan seru untuk menemani siangmu 🌼",
+        lost: "Kesempatan ronde ini habis. Angka rahasianya {number}; istirahat sebentar lalu coba lagi jika kamu mau 🤍",
+        restTitle: "Jangan lupa memberi jeda untuk diri sendiri",
+        restCopy: "Minum air, regangkan badan, dan nikmati waktu istirahat sejenak. Semoga sisa aktivitasmu berjalan lancar, Bu Tasya.",
+        restButton: "Aku ambil jeda sebentar 🍵",
+        restDone: "Nikmati jedanya, Bu Tasya. Kamu pantas merasa nyaman 🤍",
+        footer: "Selamat siang, Bu Tasya Cantik. Jangan lupa makan dan jaga dirimu ♡",
+        rewardTitle: "Jeda siangmu makin bersinar! 🌟",
+        reward: "Selamat, Bu Tasya cantik! Kamu menemukan angka bintang rahasia. Semoga hadiah kecil ini membuat jeda siangmu terasa lebih menyenangkan. Isi kembali energimu dan lanjutkan hari dengan hati ringan 🌤️",
+      },
+      afternoon: {
+        greeting: "Selamat sore",
+        eyebrow: "🌇 sapaan hangat di penghujung hari",
+        intro: "Selamat sore, Bu Tasya cantik. Semoga hari yang kamu jalani sejauh ini baik-baik saja. Kalau terasa melelahkan, kamu boleh memperlambat langkah dan menikmati sore dengan lebih tenang.",
+        openTitle: "Sore ini ada pesan hangat untukmu 🌇",
+        openDescription: "Buka pesan manis dan permainan kecil untuk menemani waktu santai di sela kesibukan soremu.",
+        sectionTitle: "Sore yang tenang untukmu 🌆",
+        sectionIntro: "Semoga cahaya sore mengingatkanmu bahwa kamu sudah melewati banyak hal hari ini.",
+        cards: [
+          ["Selamat sore, Bu Tasya", "Semoga sore ini membawa sedikit ketenangan setelah hari yang panjang. Senyummu tetap indah, bahkan saat kamu lelah."],
+          ["Pelan-pelan saja", "Tak apa jika energimu mulai berkurang. Selesaikan yang penting, lalu berikan dirimu waktu untuk bernapas."],
+          ["Hargai dirimu", "Kamu sudah berusaha sebaik mungkin hari ini. Itu cukup untuk membuatmu pantas merasa bangga 🤍"],
+        ],
+        noteTitle: "Satu pesan hangat untuk sore",
+        messages: [
+          "Semoga soremu teduh, langkah pulangmu aman, dan hatimu terasa ringan 🌇",
+          "Hari ini mungkin belum sempurna, tapi kamu sudah berusaha. Itu berarti banyak, Bu Tasya 🤍",
+          "Nikmati warna langit sore sebentar. Kamu juga pantas menikmati hal-hal kecil yang indah 🌆",
+          "Semoga malam nanti menjadi waktu istirahat yang nyaman setelah semua yang kamu lalui ✨",
+        ],
+        gameIntro: "Beri dirimu jeda sore yang menyenangkan. Cari angka bintang tersembunyi dan kumpulkan bonus sebelum malam tiba!",
+        ready: "Selamat sore, Bu Tasya! Angka bintang rahasia menunggu untuk ditemukan 🌇",
+        newRound: "Ronde sore yang baru dimulai. Semoga keberuntungan menghampirimu ✨",
+        selected: "Level {level} dipilih. Tantangan soremu sudah siap 🌆",
+        lost: "Kesempatan ronde ini habis. Angka rahasianya {number}; sore masih menyisakan waktu untuk mencoba lagi 🤍",
+        restTitle: "Sore ini, sisakan waktu untuk dirimu",
+        restCopy: "Rehat sebentar, regangkan badan, dan lepaskan penat yang menumpuk. Semoga malam nanti kamu bisa beristirahat dengan nyaman.",
+        restButton: "Aku siap bersantai 🌆",
+        restDone: "Selamat bersantai, Bu Tasya. Semoga soremu terasa damai 🤍",
+        footer: "Selamat sore, Bu Tasya Cantik. Semoga lelah hari ini berganti tenang ♡",
+        rewardTitle: "Kejutan sore untukmu! 🌟",
+        reward: "Kamu berhasil menemukan bintang rahasia, Bu Tasya cantik! Semoga kejutan kecil ini membuat soremu lebih cerah. Terima kasih sudah berusaha hari ini—jangan lupa sisihkan waktu untuk dirimu 🌇",
+      },
+      evening: {
+        greeting: "Selamat malam",
+        eyebrow: "🌙 ada sapaan lembut untuk malam ini",
+        intro: "Selamat malam, Bu Tasya cantik. Semoga kesibukan hari ini perlahan selesai dan hatimu mulai merasa tenang. Kamu sudah melewati banyak hal—sekarang waktunya menikmati malam dengan nyaman.",
+        openTitle: "Malam tenangmu ditemani kejutan kecil 🌙",
+        openDescription: "Jelajahi ucapan lembut dan permainan kecil, lalu nikmati malam yang lebih santai.",
+        sectionTitle: "Malam ini, kamu boleh beristirahat 🌙",
+        sectionIntro: "Letakkan dulu lelahmu. Semoga malam memberi ruang bagi hati untuk kembali tenang.",
+        cards: [
+          ["Selamat malam, cantik", "Terima kasih sudah berusaha hari ini, Bu Tasya. Semoga malam ini membawa rasa damai yang kamu butuhkan."],
+          ["Tak perlu memikirkan semuanya", "Ada hal yang bisa menunggu sampai esok. Sekarang, beri dirimu izin untuk berhenti dan beristirahat."],
+          ["Kamu layak disayangi", "Kamu berharga dan pantas mendapatkan malam yang nyaman. Semoga tidurmu nyenyak dan mimpimu indah 🤍"],
+        ],
+        noteTitle: "Bisikan lembut untuk malam ini",
+        messages: [
+          "Lepaskan perlahan hal-hal yang tak bisa kamu ubah malam ini. Kamu sudah cukup berusaha 🌙",
+          "Semoga malam membungkusmu dengan tenang dan esok datang membawa harapan baru 🤍",
+          "Kamu tak sendiri; ada banyak hal baik yang ingin menemui hatimu. Istirahatlah dengan nyaman ✨",
+          "Pejamkan mata saat siap, cantik. Semoga mimpimu selembut senyum yang kamu berikan pada dunia 💫",
+        ],
+        gameIntro: "Santai sejenak dan cari angka bintang rahasia. Selesaikan tantangan malam untuk mendapatkan kejutan manis!",
+        ready: "Selamat malam, Bu Tasya. Bintang rahasia menunggumu di langit malam ✨",
+        newRound: "Ronde baru dimulai. Semoga malam ini penuh keberuntungan 🌙",
+        selected: "Level {level} dipilih. Tantangan malam yang baru sudah siap ✨",
+        lost: "Kesempatan ronde ini habis. Angka rahasianya {number}; tak apa, waktunya mencoba lagi atau beristirahat 🌙",
+        restTitle: "Saatnya menenangkan diri sebelum tidur",
+        restCopy: "Tarik napas pelan, lepaskan lelah hari ini, dan biarkan dirimu beristirahat tanpa terburu-buru. Semoga tidurmu nyenyak, Bu Tasya 🤍",
+        restButton: "Aku siap beristirahat 🌙",
+        restDone: "Selamat beristirahat, Bu Tasya. Semoga tidurmu nyenyak 🤍",
+        footer: "Selamat malam, Bu Tasya Cantik. Semoga mimpi indah menemanimu ♡",
+        rewardTitle: "Malam ini kamu menemukan bintang! 🌟",
+        reward: "Hebat sekali, Bu Tasya cantik! Kamu menemukan bintang rahasia. Semoga malam ini terasa hangat, tidurmu nyenyak, dan semua lelah berubah menjadi mimpi indah. Kamu pantas beristirahat dengan tenang 🤍",
+      },
+      lateNight: {
+        greeting: "Selamat beristirahat",
+        eyebrow: "🌌 malam semakin larut, waktunya melepas lelah",
+        intro: "Hai, Bu Tasya cantik. Kalau kamu masih terjaga, semoga malam ini terasa tenang. Tak perlu memaksa diri menyelesaikan semuanya sekarang—istirahatlah, dan biarkan esok menunggu dengan sabar.",
+        openTitle: "Teman kecil untuk malam yang larut 🌌",
+        openDescription: "Ada ucapan lembut dan permainan kecil untuk menemanimu sebentar sebelum kamu beristirahat.",
+        sectionTitle: "Untuk hatimu yang masih terjaga 🌌",
+        sectionIntro: "Malam sudah larut. Semoga kamu segera merasa nyaman dan bisa memejamkan mata.",
+        cards: [
+          ["Kamu sudah berusaha", "Terima kasih sudah bertahan hari ini, Bu Tasya. Sekarang kamu boleh beristirahat tanpa merasa harus melakukan hal lain."],
+          ["Lepaskan bebanmu dulu", "Apa pun yang belum selesai boleh menunggu. Tarik napas perlahan, rilekskan bahu, dan biarkan tubuhmu beristirahat."],
+          ["Semoga tidurmu nyaman", "Kamu pantas mendapat tidur yang nyenyak dan mimpi yang lembut. Semoga esok menyambutmu dengan hati yang lebih ringan 🤍"],
+        ],
+        noteTitle: "Ucapan lembut sebelum terlelap",
+        messages: [
+          "Tak apa berhenti sejenak, Bu Tasya. Malam ini kamu berhak memulihkan tenaga 🌌",
+          "Letakkan ponsel saat kamu siap, pejamkan mata, dan biarkan pikiranmu beristirahat 🤍",
+          "Semoga sunyi malam terasa menenangkan dan tidurmu memulihkan semua lelah 💫",
+          "Kamu sudah melakukan yang terbaik. Selamat beristirahat, cantik—esok bisa menunggu 🌙",
+        ],
+        gameIntro: "Kalau belum mengantuk, coba tantangan bintang ini sebentar. Setelahnya, jangan lupa memberi waktu untuk tidur dan memulihkan tenaga.",
+        ready: "Malam sudah larut, Bu Tasya. Temukan bintangnya sebentar, lalu istirahat dengan nyaman 🌌",
+        newRound: "Ronde baru siap. Main sebentar saja, lalu waktunya beristirahat 🌙",
+        selected: "Level {level} dipilih. Semoga tantangannya menjadi teman malam yang menyenangkan 💫",
+        lost: "Kesempatan ronde ini habis. Angka rahasianya {number}; sekarang kamu boleh beristirahat dengan tenang 🤍",
+        restTitle: "Malam sudah larut—waktunya tidur",
+        restCopy: "Simpan dulu hal-hal yang bisa menunggu sampai esok. Tarik napas perlahan, nyamanlah di tempat tidur, dan izinkan dirimu pulih.",
+        restButton: "Aku siap tidur 🤍",
+        restDone: "Selamat tidur, Bu Tasya. Semoga mimpi indah dan bangun dengan segar 🌙",
+        footer: "Selamat beristirahat, Bu Tasya Cantik. Semoga malam menjagamu dengan tenang ♡",
+        rewardTitle: "Bintang larut malam berhasil ditemukan! 🌟",
+        reward: "Kamu hebat, Bu Tasya cantik! Bintang rahasianya berhasil ditemukan. Semoga kejutan kecil ini membuatmu tersenyum sebelum beristirahat. Sekarang, biarkan malam memelukmu dengan tenang dan semoga tidurmu nyenyak 🌌🤍",
+      },
+    };
+    const getTimePeriod = (date = new Date()) => {
+      const hour = date.getHours();
+      if (hour >= 3 && hour < 5) return "early";
+      if (hour >= 5 && hour < 11) return "morning";
+      if (hour >= 11 && hour < 15) return "midday";
+      if (hour >= 15 && hour < 18) return "afternoon";
+      if (hour >= 18 && hour < 22) return "evening";
+      return "lateNight";
+    };
     const levelButtons = [...document.querySelectorAll(".level-button")];
     const guessForm = document.querySelector("#guess-form");
     const guessInput = document.querySelector("#guess-input");
@@ -388,6 +632,13 @@
     const rotatingMessage = document.querySelector("#rotating-message");
     const nextMessageButton = document.querySelector("#next-message");
     const restButton = document.querySelector("#rest-button");
+    const openButton = document.querySelector("#open-experience");
+    const openInvitation = document.querySelector("#open-invitation");
+    const experience = document.querySelector("#experience");
+    const musicToggle = document.querySelector("#music-toggle");
+    const audioStatus = document.querySelector("#audio-status");
+    const localClock = document.querySelector("#local-clock");
+    const heroGreeting = document.querySelector("#hero-greeting");
 
     let currentLevel = "medium";
     let secretNumber = 0;
@@ -397,6 +648,75 @@
     let guesses = new Set();
     let score = 0;
     let messageIndex = 0;
+    let musicContext;
+    let musicMaster;
+    let musicTimer;
+    let musicStep = 0;
+    let musicPlaying = false;
+    let activeTimePeriod = "";
+
+    function updateTimeGreeting(force = false) {
+      const now = new Date();
+      const period = getTimePeriod(now);
+      localClock.textContent = new Intl.DateTimeFormat("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(now);
+      if (!force && period === activeTimePeriod) return;
+
+      activeTimePeriod = period;
+      const copy = timeGreetings[period];
+      document.title = `${copy.greeting}, Bu Tasya Cantik ✨`;
+      heroGreeting.textContent = `Hai, ${copy.greeting}`;
+      document.querySelector("#hero-symbol").textContent = ({
+        early: "🌅",
+        morning: "🌤️",
+        midday: "☀️",
+        afternoon: "🌇",
+        evening: "🌙",
+        lateNight: "🌌",
+      })[period];
+      document.querySelector("#hero-eyebrow").textContent = copy.eyebrow;
+      document.querySelector("#hero-intro").textContent = copy.intro;
+      document.querySelector("#start-night").textContent = period === "early" || period === "morning"
+        ? "Temani pagiku ☀️"
+        : period === "midday" ? "Temani jedaku 🌤️"
+          : period === "afternoon" ? "Temani soreku 🌇"
+            : "Temani waktuku ✨";
+      document.querySelector("#open-title").textContent = copy.openTitle;
+      document.querySelector("#open-description").textContent = copy.openDescription;
+      document.querySelector("#messages-title").textContent = copy.sectionTitle;
+      document.querySelector("#messages-intro").textContent = copy.sectionIntro;
+      copy.cards.forEach(([title, message], index) => {
+        document.querySelector(`#message-card-title-${index + 1}`).textContent = title;
+        document.querySelector(`#message-card-${index + 1}`).textContent = message;
+      });
+      document.querySelector("#rotating-message-title").textContent = copy.noteTitle;
+      messageIndex = 0;
+      rotatingMessage.textContent = copy.messages[messageIndex];
+      document.querySelector("#game-intro").textContent = copy.gameIntro;
+      document.querySelector("#rest-title").textContent = copy.restTitle;
+      document.querySelector("#rest-copy").textContent = copy.restCopy;
+      restButton.disabled = false;
+      restButton.textContent = copy.restButton;
+      document.querySelector("#page-footer").textContent = copy.footer;
+      document.querySelector("#reward-title").textContent = copy.rewardTitle;
+      document.querySelector("#reward-message").textContent = copy.reward;
+      document.body.dataset.timePeriod = period;
+      if (guesses.size === 0 && !guessSubmit.disabled) gameStatus.textContent = copy.ready;
+      if (experience.hidden) {
+        document.querySelector("#open-experience").textContent = period === "early" || period === "morning"
+          ? "Open — mulai pagimu ☀️"
+          : period === "midday" ? "Open — nikmati jeda 🌤️"
+            : period === "afternoon" ? "Open — jelajahi sore 🌇"
+              : "Open — mulai jelajah 🌙";
+      }
+    }
+
+    function scheduleNextClockUpdate() {
+      updateTimeGreeting();
+      window.setTimeout(scheduleNextClockUpdate, 15000);
+    }
 
     function renderAttempts() {
       attemptCount.textContent = `Kesempatan tersisa: ${attemptsLeft}`;
@@ -418,7 +738,7 @@
       guessInput.max = String(upperBound);
     }
 
-    function startRound(message = "Angka rahasia sudah menunggu. Pilih tebakan pertamamu, Bu Tasya ✨") {
+    function startRound(message = timeGreetings[activeTimePeriod].ready) {
       const settings = levels[currentLevel];
       secretNumber = Math.floor(Math.random() * settings.max) + 1;
       attemptsLeft = settings.attempts;
@@ -445,7 +765,7 @@
       levelButtons.forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.level === level));
       });
-      startRound(`Level ${levels[level].name} dipilih. Angka rahasia yang baru sudah disiapkan 🌙`);
+      startRound(timeGreetings[activeTimePeriod].selected.replace("{level}", levels[level].name));
     }
 
     function addGuessToHistory(value, warmth, correct) {
@@ -482,6 +802,111 @@
         oscillator.stop(startAt + index * .17 + .33);
       });
       window.setTimeout(() => context.close(), 1400);
+    }
+
+    const noteFrequency = (midiNote) => 440 * 2 ** ((midiNote - 69) / 12);
+    const chordProgression = [
+      [60, 64, 67, 71],
+      [57, 60, 64, 67],
+      [53, 57, 60, 64],
+      [55, 59, 62, 67],
+    ];
+    const melodyPattern = [0, 2, 1, 3, 2, 1, 0, 2];
+
+    function scheduleMusicNote(midiNote, startAt, duration, volume) {
+      const oscillator = musicContext.createOscillator();
+      const envelope = musicContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = noteFrequency(midiNote);
+      envelope.gain.setValueAtTime(.0001, startAt);
+      envelope.gain.exponentialRampToValueAtTime(volume, startAt + .08);
+      envelope.gain.exponentialRampToValueAtTime(.0001, startAt + duration);
+      oscillator.connect(envelope);
+      envelope.connect(musicMaster);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + duration + .02);
+    }
+
+    function playMusicStep() {
+      if (!musicContext || musicContext.state !== "running") return;
+      const progressionIndex = Math.floor(musicStep / melodyPattern.length) % chordProgression.length;
+      const chord = chordProgression[progressionIndex];
+      const noteIndex = melodyPattern[musicStep % melodyPattern.length];
+      const now = musicContext.currentTime;
+      scheduleMusicNote(chord[noteIndex] + 12, now, 1.25, .075);
+      if (musicStep % melodyPattern.length === 0) {
+        scheduleMusicNote(chord[0] - 12, now, 3.1, .035);
+        scheduleMusicNote(chord[2], now + .04, 2.6, .025);
+      }
+      musicStep += 1;
+    }
+
+    async function startRomanticMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        audioStatus.textContent = "Browser ini belum mendukung musik otomatis. Kamu tetap bisa menikmati isi webnya 🤍";
+        musicToggle.hidden = true;
+        return;
+      }
+
+      try {
+        if (!musicContext) {
+          musicContext = new AudioContextClass();
+          musicMaster = musicContext.createGain();
+          musicMaster.gain.value = .45;
+          musicMaster.connect(musicContext.destination);
+          await musicContext.resume();
+          playMusicStep();
+          musicTimer = window.setInterval(playMusicStep, 750);
+        } else {
+          await musicContext.resume();
+          musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
+          musicMaster.gain.setTargetAtTime(.45, musicContext.currentTime, .18);
+        }
+        musicPlaying = true;
+        musicToggle.hidden = false;
+        musicToggle.setAttribute("aria-pressed", "true");
+        musicToggle.setAttribute("aria-label", "Jeda musik romantis");
+        musicToggle.textContent = "♫ Musik menyala";
+        audioStatus.textContent = "Musik romantis lembut sedang menemani malammu ♡";
+      } catch (error) {
+        audioStatus.textContent = "Musik tidak dapat diputar di browser ini. Coba muat ulang halaman lalu tekan Open kembali.";
+        musicToggle.hidden = true;
+        console.error("Tidak dapat memulai musik romantis:", error);
+      }
+    }
+
+    function toggleRomanticMusic() {
+      if (!musicContext || !musicMaster) return;
+      musicPlaying = !musicPlaying;
+      musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
+      musicMaster.gain.setTargetAtTime(musicPlaying ? .45 : .0001, musicContext.currentTime, .18);
+      if (musicPlaying) {
+        musicContext.resume();
+        musicToggle.setAttribute("aria-pressed", "true");
+        musicToggle.setAttribute("aria-label", "Jeda musik romantis");
+        musicToggle.textContent = "♫ Musik menyala";
+        audioStatus.textContent = "Musik romantis lembut sedang menemani malammu ♡";
+      } else {
+        musicToggle.setAttribute("aria-pressed", "false");
+        musicToggle.setAttribute("aria-label", "Putar musik romantis");
+        musicToggle.textContent = "♫ Musik mati";
+        audioStatus.textContent = "Musik dijeda. Tekan tombol musik jika ingin memutarnya lagi.";
+      }
+    }
+
+    async function openExperience(scrollTarget) {
+      if (experience.hidden) {
+        experience.hidden = false;
+        openInvitation.hidden = true;
+        musicToggle.hidden = false;
+        await startRomanticMusic();
+      }
+      if (scrollTarget) {
+        scrollTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        experience.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     levelButtons.forEach((button) => {
@@ -524,7 +949,7 @@
 
       updateBounds(guess);
       if (attemptsLeft === 0) {
-        gameStatus.textContent = `Kesempatan ronde ini habis, tapi malam masih panjang. Angka rahasianya ${secretNumber}; coba level ini lagi atau pilih tantangan lain 🌙`;
+        gameStatus.textContent = timeGreetings[activeTimePeriod].lost.replace("{number}", String(secretNumber));
         guessInput.disabled = true;
         guessSubmit.disabled = true;
       } else {
@@ -535,31 +960,35 @@
       }
     });
 
-    document.querySelector("#restart-game").addEventListener("click", () => startRound("Ronde baru dimulai! Semoga bintang rahasianya segera kamu temukan ✨"));
+    document.querySelector("#restart-game").addEventListener("click", () => startRound(timeGreetings[activeTimePeriod].newRound));
     document.querySelector("#close-reward").addEventListener("click", () => rewardDialog.close());
-    rewardDialog.addEventListener("close", () => startRound("Hadiah ucapan manis sudah jadi milikmu. Siap mencari bintang berikutnya? 🌙"));
+    rewardDialog.addEventListener("close", () => startRound(timeGreetings[activeTimePeriod].newRound));
     rewardImage.addEventListener("error", () => {
       rewardImage.hidden = true;
     });
 
     nextMessageButton.addEventListener("click", () => {
-      messageIndex = (messageIndex + 1) % messages.length;
-      rotatingMessage.textContent = messages[messageIndex];
+      const currentMessages = timeGreetings[activeTimePeriod].messages;
+      messageIndex = (messageIndex + 1) % currentMessages.length;
+      rotatingMessage.textContent = currentMessages[messageIndex];
     });
 
+    openButton.addEventListener("click", () => openExperience());
+    musicToggle.addEventListener("click", toggleRomanticMusic);
     document.querySelector("#start-night").addEventListener("click", () => {
-      document.querySelector("#messages-title").scrollIntoView({ behavior: "smooth", block: "start" });
+      openExperience(document.querySelector("#messages-title"));
       nextMessageButton.focus({ preventScroll: true });
     });
     document.querySelector("#jump-to-game").addEventListener("click", () => {
-      document.querySelector("#star-game").scrollIntoView({ behavior: "smooth", block: "start" });
+      openExperience(document.querySelector("#star-game"));
       guessInput.focus({ preventScroll: true });
     });
     restButton.addEventListener("click", () => {
-      restButton.textContent = "Selamat beristirahat, Bu Tasya 🤍";
+      restButton.textContent = timeGreetings[activeTimePeriod].restDone;
       restButton.disabled = true;
     });
 
+    scheduleNextClockUpdate();
     startRound();
   </script>
 </body>

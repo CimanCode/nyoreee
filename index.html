@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eaf7ff">
-  <title>Met Sore Bu Acaa ☁️</title>
+  <meta name="theme-color" content="#10172c">
+  <title>Good Night, Bu Tasya Cantik 🌙</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #593343;
-      --muted: #987483;
-      --pink: #f27b9b;
-      --deep-pink: #dc547c;
-      --cream: #fffaf5;
+      color-scheme: dark;
+      --ink: #edf2ff;
+      --muted: #aab7d2;
+      --lavender: #cbb8ff;
+      --blue: #a9d8ff;
+      --panel: #18223bea;
+      --line: #ffffff20;
+      --pink: #ffc7df;
     }
 
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; }
     body {
       min-height: 100vh;
       margin: 0;
@@ -24,670 +26,541 @@
       color: var(--ink);
       font-family: "Trebuchet MS", "Segoe UI", sans-serif;
       background:
-        radial-gradient(ellipse at 15% 15%, #ffe1e8 0, transparent 34%),
-        radial-gradient(ellipse at 88% 75%, #f9dff0 0, transparent 35%),
-        linear-gradient(135deg, #fff8f1, #fff0f4 52%, #f8efff);
+        radial-gradient(ellipse at 12% 9%, #314a78 0, transparent 34%),
+        radial-gradient(ellipse at 92% 43%, #47335d 0, transparent 32%),
+        linear-gradient(145deg, #0d1427, #151d35 52%, #201a35);
     }
-
-    button { font: inherit; }
-
-    .page {
-      width: min(1080px, calc(100% - 36px));
-      margin: 0 auto;
-      padding: 38px 0 46px;
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 24%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 73% 18%, #d7eaff 50%, transparent 60%),
+        radial-gradient(2px 2px at 87% 68%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 31% 83%, #d7eaff 50%, transparent 60%),
+        radial-gradient(1px 1px at 58% 52%, #fff 50%, transparent 60%);
+      opacity: .7;
+      content: "";
+      pointer-events: none;
     }
-
-    .topline {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 26px;
-      color: var(--muted);
-      font-size: .88rem;
-      letter-spacing: .04em;
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .page { width: min(1050px, calc(100% - 36px)); margin: 0 auto; padding: 28px 0 42px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; color: var(--muted); font-size: .88rem; }
+    .brand { color: var(--pink); font-weight: 800; letter-spacing: .04em; }
+    .hero, .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 22px 65px #03081650, inset 0 1px #ffffff08;
+      backdrop-filter: blur(14px);
     }
-
-    .brand { color: var(--deep-pink); font-weight: 800; }
-    .sparkle { color: #e9a546; }
-
     .hero {
       position: relative;
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 30px;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
       align-items: center;
-      padding: clamp(26px, 5vw, 58px);
+      min-height: 410px;
+      padding: clamp(26px, 6vw, 62px);
       overflow: hidden;
-      border: 1px solid #fff;
       border-radius: 34px;
-      background: rgba(255, 255, 255, .67);
-      box-shadow: 0 24px 70px #a8557020, inset 0 1px #ffffff;
-      backdrop-filter: blur(12px);
     }
-
-    .hero::before, .hero::after {
+    .hero::after {
       position: absolute;
-      content: "♡";
-      color: #f6a8bb;
-      opacity: .35;
+      top: -110px;
+      right: -70px;
+      width: 350px;
+      aspect-ratio: 1;
+      border: 1px solid #d5ccff20;
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px #d5ccff08, 0 0 0 58px #d5ccff06;
+      content: "";
       pointer-events: none;
     }
-    .hero::before { top: 20px; right: 40%; font-size: 32px; transform: rotate(-15deg); }
-    .hero::after { bottom: 20px; left: 44%; font-size: 22px; transform: rotate(12deg); }
-
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 8px 13px;
+      border: 1px solid #cbb8ff38;
       border-radius: 99px;
-      color: #c65377;
-      background: #fff0f4;
+      color: #e2d7ff;
+      background: #cbb8ff14;
       font-size: .82rem;
       font-weight: 700;
     }
-
+    h1, h2, h3, p { overflow-wrap: anywhere; }
     h1 {
-      max-width: 540px;
-      margin: 19px 0 14px;
+      max-width: 580px;
+      margin: 20px 0 15px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      font-size: clamp(2.7rem, 7vw, 5.2rem);
       font-weight: 500;
       letter-spacing: -.055em;
-      line-height: .99;
+      line-height: .98;
     }
-
-    h1 span { color: var(--deep-pink); font-style: italic; }
-    .intro { max-width: 450px; color: var(--muted); line-height: 1.8; }
-
-    .button {
+    h1 span { color: var(--pink); font-style: italic; }
+    .intro { max-width: 510px; margin: 0 0 23px; color: var(--muted); line-height: 1.85; }
+    .button, .soft-button, .level-button {
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      gap: 9px;
-      min-height: 48px;
-      padding: 0 20px;
-      border: 0;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid transparent;
       border-radius: 99px;
-      color: white;
-      background: linear-gradient(135deg, #f18aa5, #dc547c);
-      box-shadow: 0 10px 24px #dc547c35;
       cursor: pointer;
       font-weight: 800;
-      transition: transform .2s, box-shadow .2s;
+      transition: transform .18s, filter .18s, background .18s;
     }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 13px 28px #dc547c45; }
-    .button:focus-visible, .food:focus-visible, .secondary:focus-visible {
-      outline: 3px solid #a93d64;
-      outline-offset: 3px;
-    }
-
-    .art {
+    .button { color: #18203a; background: linear-gradient(130deg, #d6c6ff, #a9d8ff); box-shadow: 0 9px 28px #91baff32; }
+    .button:hover, .soft-button:hover, .level-button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .soft-button, .level-button { border-color: var(--line); color: var(--ink); background: #ffffff0b; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #e6d5ff; outline-offset: 3px; }
+    button:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sky-art { position: relative; display: grid; min-height: 290px; place-items: center; }
+    .moon {
       position: relative;
       display: grid;
-      min-height: 310px;
-      place-items: center;
-    }
-    .sun {
-      position: absolute;
-      width: min(270px, 72vw);
+      width: min(235px, 57vw);
       aspect-ratio: 1;
-      border-radius: 50%;
-      background: linear-gradient(140deg, #ffe8ac, #ffd1d5 65%, #f4c9f0);
-      box-shadow: 0 20px 70px #e58b9b30;
-    }
-    .big-heart {
-      position: relative;
-      z-index: 1;
-      font-size: clamp(125px, 20vw, 190px);
-      filter: drop-shadow(0 18px 14px #b84d7030);
-      animation: bob 3.2s ease-in-out infinite;
-    }
-    .orbit {
-      position: absolute;
-      z-index: 2;
-      display: grid;
-      width: 48px;
-      height: 48px;
       place-items: center;
-      border: 1px solid #fff;
       border-radius: 50%;
-      background: #ffffffc9;
-      box-shadow: 0 8px 24px #a8557020;
-      animation: bob 3s ease-in-out infinite reverse;
+      color: #263353;
+      background: linear-gradient(145deg, #fff5cd, #ffd8cf 72%, #d9caff);
+      box-shadow: 0 0 45px #fff0c33d, 0 0 130px #bccaff24;
+      font-size: clamp(5rem, 14vw, 8rem);
+      animation: float 4s ease-in-out infinite;
     }
-    .orbit.one { top: 34px; right: 15%; }
-    .orbit.two { bottom: 42px; left: 13%; animation-delay: .6s; }
-    .orbit.three { right: 8%; bottom: 60px; animation-delay: 1s; }
-    @keyframes bob { 50% { transform: translateY(-12px) rotate(3deg); } }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 20px;
-      margin: 36px 4px 16px;
+    .moon::after { position: absolute; top: 21%; right: 20%; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: -40px 58px 0 -4px #fff9, 44px 106px 0 -6px #fff; content: ""; }
+    .orbit { position: absolute; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #ffffff26; border-radius: 50%; background: #ffffff10; animation: float 3.4s ease-in-out infinite reverse; }
+    .orbit.one { top: 18px; right: 12%; }
+    .orbit.two { bottom: 30px; left: 10%; animation-delay: .6s; }
+    .orbit.three { right: 8%; bottom: 46px; animation-delay: 1s; }
+    @keyframes float { 50% { transform: translateY(-11px); } }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 38px 4px 15px; }
+    .section-heading h2, .panel h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.55rem, 4vw, 2.2rem); font-weight: 500; }
+    .section-heading p { max-width: 390px; margin: 0; color: var(--muted); text-align: right; line-height: 1.6; }
+    .message-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .message-card { min-height: 210px; padding: 22px; border-radius: 22px; }
+    .message-card .icon { font-size: 1.6rem; }
+    .message-card h3 { margin: 12px 0 7px; color: #e4d9ff; font-size: 1.08rem; }
+    .message-card p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.75; }
+    .night-note { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; margin-top: 16px; padding: 23px; border-radius: 24px; }
+    .note-icon { font-size: 2rem; }
+    .night-note h2 { font-size: 1.45rem; }
+    .night-note p { margin: 8px 0 0; color: var(--muted); line-height: 1.8; }
+    .game-panel { margin-top: 36px; padding: clamp(22px, 4vw, 34px); border-radius: 28px; }
+    .game-top { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+    .game-top p { max-width: 570px; margin: 10px 0 0; color: var(--muted); line-height: 1.7; }
+    .badge { flex: 0 0 auto; padding: 8px 12px; border: 1px solid #cbb8ff35; border-radius: 99px; color: #e2d7ff; background: #cbb8ff12; font-size: .82rem; }
+    .level-picker { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0; }
+    .level-button { min-height: 40px; padding: 0 15px; font-size: .88rem; }
+    .level-button[aria-pressed="true"] { border-color: #cbb8ff8a; color: #fff; background: #cbb8ff2b; }
+    .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr); gap: 18px; }
+    .game-board, .game-side { padding: 21px; border: 1px solid var(--line); border-radius: 20px; background: #0e162a70; }
+    .game-board { min-height: 265px; }
+    .game-status { min-height: 48px; margin: 0 0 18px; color: #e0d5ff; font-size: 1.04rem; font-weight: 700; line-height: 1.55; }
+    .range-title { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; color: var(--muted); font-size: .84rem; }
+    .range-track { position: relative; height: 11px; margin: 18px 0 12px; border-radius: 99px; background: linear-gradient(90deg, #91baff, #d2bcff, #ffc7df); }
+    .range-marker { position: absolute; top: 50%; left: 0; width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%; background: #7d89ff; box-shadow: 0 0 15px #cbb8ff; transform: translate(-50%, -50%); transition: left .35s ease; }
+    .range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: .82rem; }
+    .guess-form { display: flex; gap: 9px; margin-top: 20px; }
+    .guess-form input { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #ffffff2a; border-radius: 14px; color: #fff; background: #080f20a8; }
+    .guess-form .button { flex: 0 0 auto; border-radius: 14px; }
+    .attempts { margin: 15px 0 0; color: var(--muted); font-size: .9rem; }
+    .attempt-dots { display: flex; gap: 7px; margin-top: 9px; }
+    .attempt-dot { width: 12px; height: 12px; border: 1px solid #dacbff; border-radius: 50%; background: #cbb8ff; box-shadow: 0 0 10px #cbb8ff65; }
+    .attempt-dot.used { border-color: #ffffff24; background: #ffffff0c; box-shadow: none; }
+    .history-title { margin: 0 0 10px; color: #e4d9ff; }
+    .guess-history { display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; }
+    .guess-chip { padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); background: #ffffff08; font-size: .85rem; }
+    .hint-list { margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: .87rem; line-height: 1.8; }
+    .game-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 15px; }
+    .score { color: #ffe4a8; font-weight: 800; }
+    .rest-ritual { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; margin-top: 16px; padding: 22px; border-radius: 22px; }
+    .rest-ritual h2 { font-size: 1.4rem; }
+    .rest-ritual p { margin: 7px 0 0; color: var(--muted); line-height: 1.65; }
+    footer { padding: 26px 8px 0; color: #aab7d2a8; text-align: center; font-size: .85rem; }
+    .reward-dialog { width: min(530px, calc(100% - 28px)); max-height: 90vh; padding: 0; overflow: auto; border: 1px solid #ffffff35; border-radius: 26px; color: var(--ink); background: #18223b; box-shadow: 0 28px 100px #030816bd; text-align: center; }
+    .reward-dialog::backdrop { background: #070d1cc9; backdrop-filter: blur(6px); }
+    .reward-image-wrap { position: relative; display: grid; min-height: 210px; margin: 0; place-items: center; overflow: hidden; background: linear-gradient(145deg, #18274c, #584d79); }
+    .reward-image-wrap img { position: relative; width: 100%; height: 230px; object-fit: cover; }
+    .reward-image-fallback { position: absolute; font-size: 4rem; }
+    .reward-copy { padding: 24px; }
+    .reward-fanfare { margin: 0 0 10px; font-size: 1.8rem; letter-spacing: .2em; }
+    .reward-copy h2 { margin: 0; color: #f7d2e7; font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; font-weight: 500; }
+    .reward-copy p { color: var(--muted); line-height: 1.8; }
+    .reward-copy .button { margin-top: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 0; padding: 28px 24px 12px; }
+      .sky-art { min-height: 245px; }
+      .moon { width: min(190px, 55vw); }
+      .message-grid { grid-template-columns: 1fr; }
+      .message-card { min-height: 0; }
+      .night-note { grid-template-columns: auto 1fr; }
+      .night-note .soft-button { grid-column: 1 / -1; width: 100%; }
+      .section-heading { align-items: start; flex-direction: column; gap: 6px; margin-top: 30px; }
+      .section-heading p { text-align: left; }
+      .game-layout { grid-template-columns: 1fr; }
+      .game-top { flex-direction: column; gap: 12px; }
+      .rest-ritual { grid-template-columns: 1fr; }
+      .rest-ritual .button { width: 100%; }
     }
-    .section-heading h2 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.7rem, 4vw, 2.3rem);
-      font-weight: 500;
+    @media (max-width: 430px) {
+      .page { width: min(100% - 24px, 1050px); padding-top: 18px; }
+      .topbar { font-size: .76rem; }
+      .hero { padding: 23px 19px 8px; border-radius: 25px; }
+      h1 { font-size: clamp(2.5rem, 12vw, 3.4rem); }
+      .hero-actions { flex-direction: column; }
+      .hero-actions button { width: 100%; }
+      .game-panel { padding: 18px; }
+      .game-board, .game-side { padding: 16px; }
+      .guess-form { flex-direction: column; }
+      .guess-form .button { width: 100%; }
+      .game-footer { align-items: stretch; flex-direction: column; }
+      .game-footer .soft-button { width: 100%; }
+      .badge { align-self: flex-start; }
     }
-    .section-heading p { margin: 0; color: var(--muted); font-size: .9rem; }
-
-    .game {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 18px;
-    }
-    .game-info, .play-area, .letter-card {
-      border: 1px solid #fff;
-      border-radius: 26px;
-      background: #ffffffa8;
-      box-shadow: 0 16px 45px #a8557014;
-    }
-    .game-info { padding: 25px; }
-    .game-info h3 { margin: 0 0 9px; font-size: 1.2rem; }
-    .game-info p { margin: 0; color: var(--muted); line-height: 1.65; font-size: .92rem; }
-    .stats { display: flex; gap: 10px; margin: 19px 0; }
-    .stat {
-      flex: 1;
-      padding: 12px 10px;
-      border-radius: 16px;
-      background: #fff4f6;
-      text-align: center;
-    }
-    .stat strong { display: block; color: var(--deep-pink); font-size: 1.3rem; }
-    .stat span { color: var(--muted); font-size: .75rem; }
-    .game-info .button { width: 100%; }
-    .game-message { min-height: 22px; margin-top: 12px !important; color: #c65377 !important; font-size: .84rem !important; }
-
-    .play-area {
-      position: relative;
-      min-height: 260px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 20% 20%, #fff8f1, transparent 38%),
-        linear-gradient(145deg, #fff3f6, #f9efff);
-    }
-    .play-area::before {
-      position: absolute;
-      inset: 14px;
-      border: 1px dashed #e8b8c5;
-      border-radius: 19px;
-      content: "";
-      pointer-events: none;
-    }
-    .play-hint {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-content: center;
-      padding: 24px;
-      color: #a4808f;
-      text-align: center;
-      line-height: 1.7;
-      pointer-events: none;
-    }
-    .play-hint[hidden] { display: none; }
-    .food {
-      position: absolute;
-      z-index: 1;
-      display: grid;
-      width: 48px;
-      height: 48px;
-      place-items: center;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: #ffffffc7;
-      box-shadow: 0 6px 20px #b5497030;
-      cursor: pointer;
-      font-size: 27px;
-      animation: pop .22s ease-out;
-      transition: transform .15s;
-    }
-    .food:hover { transform: scale(1.17); }
-    @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
-
-    .letter-card {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 18px;
-      margin-top: 18px;
-      padding: 24px 28px;
-    }
-    .letter-copy h3 { margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; font-weight: 500; }
-    .letter-copy p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
-    .secondary {
-      min-height: 44px;
-      padding: 0 17px;
-      border: 1px solid #f0c4d0;
-      border-radius: 99px;
-      color: #bd4d70;
-      background: #fff7f8;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .letter-reveal {
-      grid-column: 1 / -1;
-      display: none;
-      padding: 17px 19px;
-      border-radius: 17px;
-      color: #80576a;
-      background: #fff3f6;
-      line-height: 1.8;
-      animation: pop .35s ease-out;
-    }
-    .letter-reveal.visible { display: block; }
-    .proposal-card {
-      margin-top: 20px;
-      padding: 27px 24px 18px;
-      border: 1px solid #fff;
-      border-radius: 26px;
-      background: #ffffffa8;
-      box-shadow: 0 16px 45px #a8557014;
-      text-align: center;
-    }
-    .proposal-card h2 {
-      margin: 0 0 8px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      font-weight: 500;
-    }
-    .proposal-card p { margin: 0; color: var(--muted); line-height: 1.6; }
-    .proposal-actions {
-      position: relative;
-      width: min(100%, 430px);
-      height: 128px;
-      margin: 6px auto 0;
-    }
-    .proposal-actions .button, .proposal-no {
-      position: absolute;
-      top: 37px;
-    }
-    .proposal-yes { left: calc(50% - 116px); }
-    .proposal-no { left: calc(50% + 12px); }
-    .proposal-success {
-      display: none;
-      padding: 14px 0 5px;
-      color: #c65377 !important;
-      font-weight: 700;
-    }
-    .proposal-success.visible { display: block; animation: pop .35s ease-out; }
-    footer { padding-top: 25px; color: #ab8b98; text-align: center; font-size: .82rem; }
-
-    @media (max-width: 720px) {
-      .page { width: min(100% - 24px, 560px); padding-top: 22px; }
-      .topline { margin-bottom: 16px; }
-      .hero { grid-template-columns: 1fr; gap: 8px; padding: 28px 24px 18px; border-radius: 26px; }
-      .hero::before { right: 13%; }
-      .art { min-height: 230px; }
-      .sun { width: 205px; }
-      .big-heart { font-size: 145px; }
-      .section-heading { align-items: start; flex-direction: column; gap: 5px; margin-top: 29px; }
-      .game { grid-template-columns: 1fr; }
-      .play-area { min-height: 245px; grid-row: 1; }
-      .letter-card { grid-template-columns: 1fr; padding: 22px; }
-      .secondary { width: 100%; }
-      .proposal-card { padding: 24px 16px 14px; }
-      .proposal-actions { width: 100%; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-    }
-
-    :root {
-      --ink: #29485f;
-      --muted: #718b9d;
-      --pink: #72bce8;
-      --deep-pink: #348fc5;
-    }
-    body {
-      background:
-        radial-gradient(ellipse at 15% 15%, #d9f1ff 0, transparent 34%),
-        radial-gradient(ellipse at 88% 75%, #e1f4ff 0, transparent 35%),
-        linear-gradient(135deg, #f8fdff, #eaf7ff 52%, #eff6ff);
-    }
-    .brand { color: #348fc5; }
-    .sparkle { color: #5daedb; }
-    .hero, .game-info, .play-area, .letter-card, .proposal-card {
-      box-shadow: 0 16px 45px #4e9ac014;
-    }
-    .hero { box-shadow: 0 24px 70px #4e9ac020, inset 0 1px #ffffff; }
-    .hero::before, .hero::after { color: #93cfee; }
-    .eyebrow { color: #348fc5; background: #e7f5ff; }
-    h1 span, .stat strong { color: #348fc5; }
-    .button {
-      background: linear-gradient(135deg, #83c9ee, #348fc5);
-      box-shadow: 0 10px 24px #348fc535;
-    }
-    .button:hover { box-shadow: 0 13px 28px #348fc545; }
-    .button:focus-visible, .food:focus-visible, .secondary:focus-visible { outline-color: #2676aa; }
-    .sun {
-      background: linear-gradient(140deg, #d6f1ff, #bce6fb 65%, #d7e8ff);
-      box-shadow: 0 20px 70px #63b2df30;
-    }
-    .big-heart { filter: drop-shadow(0 18px 14px #438bb830); }
-    .orbit { box-shadow: 0 8px 24px #4e9ac020; }
-    .stat { background: #edf8ff; }
-    .game-message, .proposal-success { color: #348fc5 !important; }
-    .play-area {
-      background:
-        radial-gradient(circle at 20% 20%, #f8fdff, transparent 38%),
-        linear-gradient(145deg, #eaf7ff, #eff6ff);
-    }
-    .play-area::before { border-color: #a9d8f1; }
-    .play-hint { color: #718b9d; }
-    .food { box-shadow: 0 6px 20px #438bb830; }
-    .secondary { border-color: #b9dff2; color: #347eaa; background: #f2faff; }
-    .letter-reveal { color: #496d84; background: #edf8ff; }
-    footer { color: #7e9bad; }
-
-    @media (max-width: 720px) {
-      .page {
-        width: min(100% - 28px, 560px);
-        padding: 18px 0 30px;
-      }
-      .topline {
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 16px;
-        font-size: .76rem;
-        letter-spacing: 0;
-      }
-      .topline > span:last-child { text-align: right; }
-      .hero {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0;
-        padding: 25px 21px 14px;
-        border-radius: 25px;
-      }
-      h1 {
-        margin-top: 16px;
-        font-size: clamp(2.2rem, 10vw, 3.5rem);
-        line-height: 1.04;
-      }
-      .intro { margin: 0 0 18px; line-height: 1.65; }
-      .hero > div:first-child > .button { width: 100%; }
-      .art { min-height: 210px; }
-      .sun { width: min(190px, 56vw); }
-      .big-heart { font-size: clamp(120px, 39vw, 150px); }
-      .orbit { width: 42px; height: 42px; }
-      .orbit.one { top: 20px; right: 12%; }
-      .orbit.two { bottom: 24px; left: 10%; }
-      .orbit.three { right: 7%; bottom: 38px; }
-
-      .proposal-card {
-        margin-top: 14px;
-        padding: 22px 16px 14px;
-        border-radius: 23px;
-      }
-      .proposal-card h2 { font-size: clamp(1.45rem, 6vw, 1.85rem); }
-      .proposal-card p { font-size: .92rem; }
-      .proposal-actions {
-        width: 100%;
-        height: 118px;
-        margin-top: 10px;
-      }
-      .proposal-actions .button, .proposal-no { top: 32px; }
-      .proposal-yes { left: 0; min-width: 132px; }
-      .proposal-no { left: auto; right: 0; width: auto; min-width: 102px; }
-      .proposal-success { padding: 12px 0 4px; }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 6px;
-        margin: 25px 2px 13px;
-      }
-      .section-heading h2 { font-size: clamp(1.55rem, 7vw, 2rem); }
-      .section-heading p { font-size: .88rem; line-height: 1.5; }
-      .game { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-      .play-area {
-        grid-row: 1;
-        min-height: clamp(230px, 68vw, 300px);
-        border-radius: 22px;
-      }
-      .play-area::before { inset: 10px; }
-      .food {
-        width: 54px;
-        height: 54px;
-        font-size: 30px;
-        touch-action: manipulation;
-      }
-      .game-info { padding: 20px; border-radius: 22px; }
-      .game-info .button { min-height: 50px; }
-      .stats { gap: 8px; margin: 16px 0; }
-      .stat { padding: 11px 8px; }
-      .stat span { font-size: .72rem; }
-
-      .letter-card {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 13px;
-        margin-top: 14px;
-        padding: 20px;
-        border-radius: 22px;
-      }
-      .letter-card .secondary { width: 100%; min-height: 48px; }
-      .letter-reveal { padding: 15px; line-height: 1.7; }
-      footer { padding: 22px 8px 0; line-height: 1.5; }
-    }
-
-    @media (max-width: 380px) {
-      .page { width: calc(100% - 22px); }
-      .hero { padding-right: 17px; padding-left: 17px; }
-      .eyebrow { font-size: .75rem; }
-      .proposal-card { padding-right: 12px; padding-left: 12px; }
-      .proposal-actions .button { min-width: 122px; padding: 0 12px; }
-      .proposal-no { min-width: 92px; padding: 0 12px; }
-      .game-info { padding: 17px; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <main class="page">
-    <div class="topline">
-      <span class="brand">♡ little love corner</span>
-      <span><span class="sparkle">✦</span> dibuat khusus untukmu</span>
-    </div>
+    <header class="topbar">
+      <span class="brand">✦ little night for you</span>
+      <span>dibuat dengan hangat, untuk malam yang tenang ♡</span>
+    </header>
 
     <section class="hero" aria-labelledby="main-title">
       <div>
-        <span class="eyebrow">💌 sebuah kejutan kecil</span>
-        <h1 id="main-title">Hai, Met Sore <span>Bu Acaa.</span></h1>
-        <p class="intro">Ada satu sudut kecil di internet ini yang sengaja disiapkan untuk bikin harimu sedikit lebih manis. Yuk, lihat ada apa di dalamnya ♡</p>
-        <button class="button" id="surprise-button" type="button">Mulai kejutan <span aria-hidden="true">→</span></button>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="sun"></div>
-        <span class="big-heart">🩵</span>
-        <span class="orbit one">✨</span>
-        <span class="orbit two">🌷</span>
-        <span class="orbit three">💕</span>
-      </div>
-    </section>
-
-    <section class="proposal-card" aria-labelledby="proposal-title">
-      <h2 id="proposal-title">Gimana Harinyaa, Aman? ☁️</h2>
-      <p>Semoga harinya berjalan baik ya, Bu Acaa 💙</p>
-      <div class="proposal-actions" id="proposal-actions">
-        <button class="button proposal-yes" id="proposal-yes" type="button">Iya, aman! 💙</button>
-        <button class="secondary proposal-no" id="proposal-no" type="button">Tidak 🙈</button>
-      </div>
-      <p class="proposal-success" id="proposal-success" aria-live="polite">Semangat terus ya, Bu Acaa! Kamu sudah berusaha sebaik mungkin hari ini. Jangan lupa istirahat, tetap tersenyum, dan percaya kalau hal-hal baik sedang menuju ke kamu. Kamu hebat dan selalu punya alasan untuk bangga sama diri sendiri 💙✨</p>
-    </section>
-
-    <div class="section-heading">
-      <h2>Waktunya berburu makanan! 🍜</h2>
-      <p>Tangkap 10 makanan sebelum waktunya habis untuk mendapat ucapan spesial 🍱</p>
-    </div>
-
-    <section class="game" aria-label="Mini-game tangkap makanan">
-      <div class="game-info">
-        <h3>🎮 Tangkap Makanan</h3>
-        <p>Tekan tombol mulai, lalu klik makanan yang muncul di arena. Kumpulkan 10 makanan untuk membuka ucapan manis!</p>
-        <div class="stats" aria-live="polite">
-          <div class="stat"><strong id="score">0</strong><span>makanan tertangkap</span></div>
-          <div class="stat"><strong id="timer">20</strong><span>detik tersisa</span></div>
+        <span class="eyebrow">🌙 sebuah pesan kecil sebelum tidur</span>
+        <h1 id="main-title">Hai, Good Night <span>Bu Tasya Cantik.</span></h1>
+        <p class="intro">Malam ini, semoga semua lelah perlahan luruh dan hati Bu Tasya terasa lebih ringan. Sudut kecil ini dibuat khusus untuk menemani waktu istirahatmu dengan pesan hangat dan permainan kecil di bawah cahaya bintang.</p>
+        <div class="hero-actions">
+          <button class="button" id="start-night" type="button">Temani malamku ✨</button>
+          <button class="soft-button" id="jump-to-game" type="button">Main tebak bintang 🎯</button>
         </div>
-        <button class="button" id="start-game" type="button">Mulai bermain 🍽️</button>
-        <p class="game-message" id="game-message" aria-live="polite">Kumpulkan 10 makanan untuk hadiah spesial!</p>
       </div>
-      <div class="play-area" id="play-area" aria-label="Arena permainan">
-        <div class="play-hint" id="play-hint">Siap-siap berburu makanan…<br>Makanan lezat akan muncul di sini 🍜</div>
+      <div class="sky-art" aria-hidden="true">
+        <span class="orbit one">✨</span>
+        <span class="orbit two">💫</span>
+        <span class="orbit three">🤍</span>
+        <div class="moon">🌙</div>
       </div>
     </section>
 
-    <section class="letter-card" aria-label="Surat kecil">
-      <div class="letter-copy">
-        <h3>💌 Ada surat kecil untukmu</h3>
-        <p>Isinya sederhana, tapi semoga bisa bikin kamu tersenyum.</p>
+    <section aria-labelledby="messages-title">
+      <div class="section-heading">
+        <h2 id="messages-title">Sebelum mata terpejam…</h2>
+        <p>Semoga beberapa kalimat kecil ini bisa menjadi selimut hangat untuk hatimu.</p>
       </div>
-      <button class="secondary" id="letter-button" type="button" aria-expanded="false">Buka suratnya</button>
-      <div class="letter-reveal" id="letter-reveal">
-        Untuk kamu: semoga harimu dipenuhi hal-hal kecil yang bikin bahagia. Jangan lupa, kamu itu berharga, disayangi, dan pantas mendapatkan semua hal baik. Kalau hari ini terasa berat, istirahat dulu ya — besok kita coba lagi 🌷
+      <div class="message-grid">
+        <article class="panel message-card">
+          <span class="icon" aria-hidden="true">🌙</span>
+          <h3>Untuk malam ini</h3>
+          <p>Selamat malam, Bu Tasya cantik. Terima kasih sudah bertahan dan berusaha hari ini. Sekarang kamu boleh berhenti sebentar, tarik napas pelan, dan merasa bangga pada dirimu sendiri.</p>
+        </article>
+        <article class="panel message-card">
+          <span class="icon" aria-hidden="true">☁️</span>
+          <h3>Waktunya melepas lelah</h3>
+          <p>Tak semua hal harus selesai malam ini. Letakkan dulu yang terasa berat; biarkan bantal menampung lelahmu dan biarkan tidur memelukmu dengan tenang.</p>
+        </article>
+        <article class="panel message-card">
+          <span class="icon" aria-hidden="true">💌</span>
+          <h3>Pesan kecil untukmu</h3>
+          <p>Kamu berharga, kamu disayangi, dan kamu pantas mendapat istirahat yang nyaman. Semoga mimpimu lembut seperti pelukan dan esok terasa lebih ramah.</p>
+        </article>
+      </div>
+      <article class="panel night-note">
+        <span class="note-icon" aria-hidden="true">🕯️</span>
+        <div>
+          <h2 id="rotating-message-title">Satu ucapan lagi, khusus untukmu</h2>
+          <p id="rotating-message" aria-live="polite">Pejamkan mata, cantik. Malam akan menjaga tenangmu, sementara semua hal baik menunggu untuk menyambutmu esok.</p>
+        </div>
+        <button class="soft-button" id="next-message" type="button">Ucapan berikutnya ↗</button>
+      </article>
+    </section>
+
+    <section class="panel game-panel" id="star-game" aria-labelledby="game-title">
+      <div class="game-top">
+        <div>
+          <span class="eyebrow">🎮 permainan kecil di bawah langit malam</span>
+          <h2 id="game-title" style="margin-top: 12px;">Tebak angka bintang rahasia</h2>
+          <p>Pilih tingkat tantangan, lalu cari angka bintang yang bersembunyi. Setiap tebakan memberi petunjuk arah dan sinyal hangat atau dingin. Makin sulit levelnya, makin banyak bintang bonus yang bisa kamu kumpulkan!</p>
+        </div>
+        <span class="badge" id="difficulty-badge">Level: Sedang</span>
+      </div>
+      <div class="level-picker" role="group" aria-label="Pilih tingkat kesulitan">
+        <button class="level-button" type="button" data-level="easy" aria-pressed="false">🌟 Santai</button>
+        <button class="level-button" type="button" data-level="medium" aria-pressed="true">🌙 Sedang</button>
+        <button class="level-button" type="button" data-level="hard" aria-pressed="false">🌌 Tantangan malam</button>
+      </div>
+      <div class="game-layout">
+        <div class="game-board">
+          <p class="game-status" id="game-status" aria-live="polite">Angka rahasia sudah menunggu. Pilih tebakan pertamamu, Bu Tasya ✨</p>
+          <div class="range-title"><span>Rentang kemungkinan</span><strong id="range-text">1–1000</strong></div>
+          <div class="range-track" aria-hidden="true"><span class="range-marker" id="range-marker"></span></div>
+          <div class="range-labels"><span id="range-min">1</span><span id="range-max">1000</span></div>
+          <form class="guess-form" id="guess-form">
+            <label class="sr-only" for="guess-input">Tebakan angka</label>
+            <input id="guess-input" type="number" min="1" max="1000" inputmode="numeric" placeholder="Ketik tebakanmu…" required>
+            <button class="button" id="guess-submit" type="submit">Kirim tebakan ✨</button>
+          </form>
+          <p class="attempts" id="attempt-count">Kesempatan tersisa: 8</p>
+          <div class="attempt-dots" id="attempt-dots" aria-hidden="true"></div>
+          <div class="game-footer">
+            <span class="score" id="star-score">⭐ Bintang terkumpul: 0</span>
+            <button class="soft-button" id="restart-game" type="button">Mulai ronde baru ↻</button>
+          </div>
+        </div>
+        <aside class="game-side" aria-label="Petunjuk permainan">
+          <h3 class="history-title">Jejak tebakanmu 🪄</h3>
+          <div class="guess-history" id="guess-history" aria-live="polite"><span class="guess-chip">Belum ada tebakan</span></div>
+          <ul class="hint-list">
+            <li>“Dingin” berarti masih jauh dari angka rahasia.</li>
+            <li>“Hangat” dan “panas” berarti kamu makin dekat.</li>
+            <li>Rentang kemungkinan akan menyempit setelah setiap tebakan.</li>
+            <li>Angka yang sama tidak menghabiskan kesempatan dua kali.</li>
+          </ul>
+        </aside>
       </div>
     </section>
-    <footer>Diracik dengan sedikit gula, banyak senyum, dan satu hati ♡</footer>
+
+    <section class="panel rest-ritual" aria-labelledby="rest-title">
+      <div>
+        <h2 id="rest-title">Sebelum beristirahat, tarik napas pelan…</h2>
+        <p>Tarik napas, tahan sebentar, lalu hembuskan perlahan. Kamu sudah melakukan yang terbaik hari ini. Semoga tidurmu nyenyak, Bu Tasya cantik 🤍</p>
+      </div>
+      <button class="button" id="rest-button" type="button">Aku siap istirahat 🌙</button>
+    </section>
+
+    <footer>Selamat malam dan selamat beristirahat, Bu Tasya Cantik. Semoga mimpi indah menemanimu ♡</footer>
   </main>
 
+  <dialog class="reward-dialog" id="reward-dialog" aria-labelledby="reward-title">
+    <figure class="reward-image-wrap">
+      <span class="reward-image-fallback" aria-hidden="true">🌌✨</span>
+      <img id="reward-image" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Langit malam bertabur bintang di atas pegunungan">
+    </figure>
+    <div class="reward-copy">
+      <div class="reward-fanfare" aria-hidden="true">🎺 ✨ 🎉</div>
+      <h2 id="reward-title">Bintangnya ketemu! 🌟</h2>
+      <p id="reward-message">Hebat sekali, Bu Tasya cantik! Kamu berhasil menemukan angka rahasia di antara bintang-bintang. Ini hadiah kecil untukmu: semoga malam ini terasa hangat, tidurmu nyenyak, dan semua lelah berubah menjadi mimpi indah. Kamu pantas beristirahat dengan tenang. Selamat malam, manis 🤍</p>
+      <button class="button" id="close-reward" type="button">Simpan ucapan ini 💌</button>
+    </div>
+  </dialog>
+
   <script>
-    const surpriseButton = document.querySelector("#surprise-button");
-    const gameSection = document.querySelector(".section-heading");
-    const startButton = document.querySelector("#start-game");
-    const playArea = document.querySelector("#play-area");
-    const playHint = document.querySelector("#play-hint");
-    const scoreDisplay = document.querySelector("#score");
-    const timerDisplay = document.querySelector("#timer");
-    const gameMessage = document.querySelector("#game-message");
-    const letterButton = document.querySelector("#letter-button");
-    const letterReveal = document.querySelector("#letter-reveal");
-    const proposalActions = document.querySelector("#proposal-actions");
-    const proposalNo = document.querySelector("#proposal-no");
-    const proposalYes = document.querySelector("#proposal-yes");
-    const proposalSuccess = document.querySelector("#proposal-success");
+    const levels = {
+      easy: { name: "Santai", max: 100, attempts: 10, points: 10 },
+      medium: { name: "Sedang", max: 1000, attempts: 8, points: 25 },
+      hard: { name: "Tantangan malam", max: 5000, attempts: 7, points: 50 },
+    };
+    const messages = [
+      "Pejamkan mata, cantik. Malam akan menjaga tenangmu, sementara semua hal baik menunggu untuk menyambutmu esok.",
+      "Semoga angin malam membawa pergi lelahmu dan menggantinya dengan mimpi yang lembut. Tidurlah dengan hati yang tenang, Bu Tasya 🤍",
+      "Kalau hari ini terasa panjang, ingat bahwa kamu sudah sampai di penghujungnya. Istirahatlah, ya. Kamu pantas mendapat malam yang damai 🌙",
+      "Selamat beristirahat, Bu Tasya cantik. Semoga bintang-bintang menjaga tidurmu dan pagi nanti menyapamu dengan senyum paling manis ✨",
+    ];
+    const levelButtons = [...document.querySelectorAll(".level-button")];
+    const guessForm = document.querySelector("#guess-form");
+    const guessInput = document.querySelector("#guess-input");
+    const guessSubmit = document.querySelector("#guess-submit");
+    const gameStatus = document.querySelector("#game-status");
+    const attemptCount = document.querySelector("#attempt-count");
+    const attemptDots = document.querySelector("#attempt-dots");
+    const rangeText = document.querySelector("#range-text");
+    const rangeMin = document.querySelector("#range-min");
+    const rangeMax = document.querySelector("#range-max");
+    const rangeMarker = document.querySelector("#range-marker");
+    const guessHistory = document.querySelector("#guess-history");
+    const difficultyBadge = document.querySelector("#difficulty-badge");
+    const starScore = document.querySelector("#star-score");
+    const rewardDialog = document.querySelector("#reward-dialog");
+    const rewardImage = document.querySelector("#reward-image");
+    const rotatingMessage = document.querySelector("#rotating-message");
+    const nextMessageButton = document.querySelector("#next-message");
+    const restButton = document.querySelector("#rest-button");
 
+    let currentLevel = "medium";
+    let secretNumber = 0;
+    let attemptsLeft = 0;
+    let lowerBound = 1;
+    let upperBound = levels[currentLevel].max;
+    let guesses = new Set();
     let score = 0;
-    let timeLeft = 20;
-    let gameTimer;
-    let spawnTimer;
-    let playing = false;
+    let messageIndex = 0;
 
-    surpriseButton.addEventListener("click", () => {
-      gameSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      gameMessage.textContent = "Kejutannya ada di sini — siap menangkap makanan? 🍜";
-      startButton.focus({ preventScroll: true });
-    });
-
-    letterButton.addEventListener("click", () => {
-      const isVisible = letterReveal.classList.toggle("visible");
-      letterButton.setAttribute("aria-expanded", String(isVisible));
-      letterButton.textContent = isVisible ? "Tutup suratnya" : "Buka suratnya";
-    });
-
-    function dodgeNoButton(event) {
-      const bounds = proposalActions.getBoundingClientRect();
-      const buttonBounds = proposalNo.getBoundingClientRect();
-      const maxX = Math.max(0, bounds.width - buttonBounds.width);
-      const maxY = Math.max(0, bounds.height - buttonBounds.height);
-      const pointerX = event.clientX - bounds.left;
-      const pointerY = event.clientY - bounds.top;
-      let nextX = 0;
-      let nextY = 0;
-
-      for (let attempt = 0; attempt < 20; attempt += 1) {
-        nextX = Math.random() * maxX;
-        nextY = Math.random() * maxY;
-        const distance = Math.hypot(
-          nextX + buttonBounds.width / 2 - pointerX,
-          nextY + buttonBounds.height / 2 - pointerY,
-        );
-        if (distance > 95) break;
+    function renderAttempts() {
+      attemptCount.textContent = `Kesempatan tersisa: ${attemptsLeft}`;
+      attemptDots.replaceChildren();
+      for (let index = 0; index < levels[currentLevel].attempts; index += 1) {
+        const dot = document.createElement("span");
+        dot.className = `attempt-dot${index >= attemptsLeft ? " used" : ""}`;
+        attemptDots.append(dot);
       }
-
-      proposalNo.style.left = `${nextX}px`;
-      proposalNo.style.right = "auto";
-      proposalNo.style.top = `${nextY}px`;
     }
 
-    proposalNo.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") dodgeNoButton(event);
-    });
-    proposalNo.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "mouse") {
-        event.preventDefault();
-        dodgeNoButton(event);
-      }
-    });
-    proposalYes.addEventListener("click", () => {
-      proposalActions.hidden = true;
-      proposalSuccess.classList.add("visible");
-    });
-
-    function clearFoods() {
-      playArea.querySelectorAll(".food").forEach((food) => food.remove());
+    function renderRange() {
+      rangeText.textContent = `${lowerBound}–${upperBound}`;
+      rangeMin.textContent = String(lowerBound);
+      rangeMax.textContent = String(upperBound);
+      const progress = (lowerBound - 1) / Math.max(1, levels[currentLevel].max - 1);
+      rangeMarker.style.left = `${Math.max(1, Math.min(99, progress * 100))}%`;
+      guessInput.min = String(lowerBound);
+      guessInput.max = String(upperBound);
     }
 
-    function spawnFood() {
-      if (!playing) return;
-      const food = document.createElement("button");
-      food.type = "button";
-      food.className = "food";
-      food.textContent = ["🍜", "🍙", "🥟", "🍡", "🍰", "🍲"][Math.floor(Math.random() * 6)];
-      food.setAttribute("aria-label", "Tangkap makanan");
-      const maxX = Math.max(0, playArea.clientWidth - 76);
-      const maxY = Math.max(0, playArea.clientHeight - 76);
-      food.style.left = `${18 + Math.random() * maxX}px`;
-      food.style.top = `${18 + Math.random() * maxY}px`;
-      food.addEventListener("click", () => {
-        score += 1;
-        scoreDisplay.textContent = String(score);
-        food.remove();
-        if (score >= 10) endGame();
+    function startRound(message = "Angka rahasia sudah menunggu. Pilih tebakan pertamamu, Bu Tasya ✨") {
+      const settings = levels[currentLevel];
+      secretNumber = Math.floor(Math.random() * settings.max) + 1;
+      attemptsLeft = settings.attempts;
+      lowerBound = 1;
+      upperBound = settings.max;
+      guesses = new Set();
+      guessInput.disabled = false;
+      guessSubmit.disabled = false;
+      guessInput.value = "";
+      guessInput.placeholder = `Tebak angka 1–${settings.max}…`;
+      gameStatus.textContent = message;
+      difficultyBadge.textContent = `Level: ${settings.name}`;
+      guessHistory.replaceChildren();
+      const emptyChip = document.createElement("span");
+      emptyChip.className = "guess-chip";
+      emptyChip.textContent = "Belum ada tebakan";
+      guessHistory.append(emptyChip);
+      renderAttempts();
+      renderRange();
+    }
+
+    function selectLevel(level) {
+      currentLevel = level;
+      levelButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.level === level));
       });
-      playArea.append(food);
-      window.setTimeout(() => food.remove(), 1500);
+      startRound(`Level ${levels[level].name} dipilih. Angka rahasia yang baru sudah disiapkan 🌙`);
     }
 
-    function endGame() {
-      playing = false;
-      window.clearInterval(gameTimer);
-      window.clearInterval(spawnTimer);
-      clearFoods();
-      startButton.disabled = false;
-      startButton.textContent = "Main lagi 🍽️";
-      gameMessage.textContent = score >= 10
-        ? `Selamat sore, Bu Acaa! Keren banget, berhasil menangkap ${score} makanan! Semoga harimu menyenangkan dan selamat berbuka puasa. Semoga puasanya lancar dan berbukanya penuh kebahagiaan 💙🌙✨`
-        : `Kamu berhasil menangkap ${score} makanan! Semangat ya, Bu Acaa — sedikit lagi pasti bisa mencapai 10 🍜💙`;
+    function addGuessToHistory(value, warmth, correct) {
+      if (guesses.size === 1) guessHistory.replaceChildren();
+      const chip = document.createElement("span");
+      chip.className = "guess-chip";
+      chip.textContent = correct ? `${value} 🌟` : `${value} · ${warmth}`;
+      guessHistory.prepend(chip);
     }
 
-    startButton.addEventListener("click", () => {
-      if (playing) return;
-      score = 0;
-      timeLeft = 20;
-      playing = true;
-      scoreDisplay.textContent = "0";
-      timerDisplay.textContent = String(timeLeft);
-      gameMessage.textContent = "Ayo, tangkap makanannya! Kejar 10 untuk ucapan spesial 🍱";
-      startButton.textContent = "Lagi bermain…";
-      startButton.disabled = true;
-      playHint.hidden = true;
-      clearFoods();
-      spawnFood();
-      spawnTimer = window.setInterval(spawnFood, 650);
-      gameTimer = window.setInterval(() => {
-        timeLeft -= 1;
-        timerDisplay.textContent = String(timeLeft);
-        if (timeLeft <= 0) {
-          endGame();
-          startButton.disabled = false;
-        }
-      }, 1000);
+    function updateBounds(guess) {
+      if (guess < secretNumber) lowerBound = Math.max(lowerBound, guess + 1);
+      if (guess > secretNumber) upperBound = Math.min(upperBound, guess - 1);
+      renderRange();
+    }
+
+    function playTrumpetFanfare() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      const context = new AudioContextClass();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      const startAt = context.currentTime;
+      notes.forEach((frequency, index) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.0001, startAt + index * .17);
+        gain.gain.exponentialRampToValueAtTime(.1, startAt + index * .17 + .035);
+        gain.gain.exponentialRampToValueAtTime(.0001, startAt + index * .17 + .31);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(startAt + index * .17);
+        oscillator.stop(startAt + index * .17 + .33);
+      });
+      window.setTimeout(() => context.close(), 1400);
+    }
+
+    levelButtons.forEach((button) => {
+      button.addEventListener("click", () => selectLevel(button.dataset.level));
     });
+
+    guessForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const guess = guessInput.valueAsNumber;
+      if (!Number.isInteger(guess) || guess < lowerBound || guess > upperBound) {
+        gameStatus.textContent = `Pilih angka bulat di rentang ${lowerBound} sampai ${upperBound}, ya.`;
+        guessInput.focus();
+        return;
+      }
+      if (guesses.has(guess)) {
+        gameStatus.textContent = `Angka ${guess} sudah pernah kamu coba. Pilih angka lain supaya kesempatanmu tidak terbuang 🤍`;
+        guessInput.select();
+        return;
+      }
+
+      guesses.add(guess);
+      attemptsLeft -= 1;
+      renderAttempts();
+      const distance = Math.abs(secretNumber - guess);
+      const ratio = distance / levels[currentLevel].max;
+      const warmth = ratio <= .015 ? "Membara 🔥" : ratio <= .06 ? "Panas 🔆" : ratio <= .18 ? "Hangat ✨" : "Dingin ❄️";
+      addGuessToHistory(guess, warmth, guess === secretNumber);
+
+      if (guess === secretNumber) {
+        const earned = levels[currentLevel].points * attemptsLeft + levels[currentLevel].points;
+        score += earned;
+        starScore.textContent = `⭐ Bintang terkumpul: ${score}`;
+        gameStatus.textContent = `Tepat sekali! Kamu menemukan bintang rahasianya dan mendapatkan ${earned} bintang bonus! 🎉`;
+        guessInput.disabled = true;
+        guessSubmit.disabled = true;
+        rewardDialog.showModal();
+        playTrumpetFanfare();
+        return;
+      }
+
+      updateBounds(guess);
+      if (attemptsLeft === 0) {
+        gameStatus.textContent = `Kesempatan ronde ini habis, tapi malam masih panjang. Angka rahasianya ${secretNumber}; coba level ini lagi atau pilih tantangan lain 🌙`;
+        guessInput.disabled = true;
+        guessSubmit.disabled = true;
+      } else {
+        const direction = guess < secretNumber ? "lebih besar" : "lebih kecil";
+        gameStatus.textContent = `Masih ${warmth.toLowerCase()}! Angka rahasia ${direction} dari ${guess}. Rentangnya sudah menyempit—kamu pasti makin dekat 🪄`;
+        guessInput.value = "";
+        guessInput.focus();
+      }
+    });
+
+    document.querySelector("#restart-game").addEventListener("click", () => startRound("Ronde baru dimulai! Semoga bintang rahasianya segera kamu temukan ✨"));
+    document.querySelector("#close-reward").addEventListener("click", () => rewardDialog.close());
+    rewardDialog.addEventListener("close", () => startRound("Hadiah ucapan manis sudah jadi milikmu. Siap mencari bintang berikutnya? 🌙"));
+    rewardImage.addEventListener("error", () => {
+      rewardImage.hidden = true;
+    });
+
+    nextMessageButton.addEventListener("click", () => {
+      messageIndex = (messageIndex + 1) % messages.length;
+      rotatingMessage.textContent = messages[messageIndex];
+    });
+
+    document.querySelector("#start-night").addEventListener("click", () => {
+      document.querySelector("#messages-title").scrollIntoView({ behavior: "smooth", block: "start" });
+      nextMessageButton.focus({ preventScroll: true });
+    });
+    document.querySelector("#jump-to-game").addEventListener("click", () => {
+      document.querySelector("#star-game").scrollIntoView({ behavior: "smooth", block: "start" });
+      guessInput.focus({ preventScroll: true });
+    });
+    restButton.addEventListener("click", () => {
+      restButton.textContent = "Selamat beristirahat, Bu Tasya 🤍";
+      restButton.disabled = true;
+    });
+
+    startRound();
   </script>
 </body>
 </html>
